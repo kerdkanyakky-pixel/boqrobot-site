@@ -46,3 +46,4 @@ kbd{font:inherit;font-size:15px;background:#fff;border:1px solid var(--line2);bo
 .more span{color:var(--mut);font-size:15px}
 footer{padding:0 0 40px;color:var(--mut);font-size:13.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
+.date{margin:14px 0 0;font-size:14px;color:rgba(255,255,255,.55)}

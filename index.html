@@ -19,6 +19,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"BOQ Robot","operatingSystem":"Windows 10, Windows 11","applicationCategory":"BusinessApplication","url":"https://boqrobot.com/","inLanguage":"th","offers":{"@type":"Offer","price":"0","priceCurrency":"THB","description":"ทดลองใช้ฟรี 3 เดือน"}}
 </script>
+<script type="application/ld+json" id="faq-ld">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ทดลองฟรี 3 เดือน ต้องใส่บัตรเครดิตไหม", "acceptedAnswer": {"@type": "Answer", "text": "ไม่ต้อง โหลดแล้วใช้ได้เลย ไม่ต้องสมัครสมาชิก ครบ 3 เดือนโปรแกรมจะแจ้งให้ขอรหัสเปิดใช้ ถ้าไม่ต่อก็ไม่มีค่าใช้จ่าย"}}, {"@type": "Question", "name": "ใช้กับ Mac หรือมือถือได้ไหม", "acceptedAnswer": {"@type": "Answer", "text": "ตัวโปรแกรมใช้ได้กับ Windows 10 และ 11 เท่านั้น ถ้าไม่มีคอม Windows ส่งไฟล์มาให้เราตรวจทางไลน์ได้"}}, {"@type": "Question", "name": "ใบเสนอราคาแบบไหนที่โปรแกรมอ่านได้", "acceptedAnswer": {"@type": "Answer", "text": "ปุ่มตรวจ BOQ ผู้รับเหมาอ่านไฟล์ Excel ส่วนปุ่มเทียบใบเสนออ่านได้ทั้ง Excel และ PDF ที่เป็นตัวอักษร (ไม่ใช่รูปสแกน) ถ้ามี BOQ ที่ใช้ขอราคา ใส่คู่กันจะเทียบปริมาณให้ด้วย"}}, {"@type": "Question", "name": "ผลตรวจถูกต้อง 100% ไหม", "acceptedAnswer": {"@type": "Answer", "text": "โปรแกรมชี้ \"ข้อสงสัย\" ให้ดูก่อน ทุกจุดควรยืนยันกับผู้รับเหมาหรือหน้างานจริงก่อนหักเงิน"}}, {"@type": "Question", "name": "ไฟล์ของฉันปลอดภัยไหม", "acceptedAnswer": {"@type": "Answer", "text": "การตรวจใบเสนอราคาทำในเครื่องของคุณ ไฟล์ไม่ถูกอัปโหลดไปที่ไหน อ่านเพิ่มที่หน้าความเป็นส่วนตัว"}}, {"@type": "Question", "name": "Windows ขึ้นเตือนตอนติดตั้ง ทำอย่างไร", "acceptedAnswer": {"@type": "Answer", "text": "กด More info แล้วกด Run anyway คำเตือนนี้ขึ้นกับโปรแกรมใหม่ที่ยังไม่ค่อยมีคนโหลด"}}, {"@type": "Question", "name": "ครบ 3 เดือนแล้ว ใช้ต่ออย่างไร", "acceptedAnswer": {"@type": "Answer", "text": "กดปุ่ม 🔑 สิทธิ์ใช้งาน ในโปรแกรม คัดลอกรหัสเครื่องส่งมาที่ไลน์ 099-998-9222 เราจะส่งรหัสเปิดใช้กลับไปให้วางในช่องเดิม"}}]}
+</script>
 <style>
 :root{
   --navy:#0D1B2A; --navy2:#1B2A41; --navy3:#24354f;
@@ -71,6 +74,9 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border
 .nav-cta .tel svg{width:15px;height:15px}
 .nav-cta .btn{padding:8px 16px;font-size:14px}
 @media (max-width:960px){.menu{display:none}}
+.mnav{display:none;background:var(--navy2);overflow-x:auto;white-space:nowrap;padding:0 8px;-webkit-overflow-scrolling:touch}
+.mnav a{display:inline-block;color:rgba(255,255,255,.85);text-decoration:none;font-size:14.5px;padding:11px 10px}
+@media (max-width:960px){.mnav{display:block}}
 @media (max-width:560px){.nav-cta .tel{display:none}}
 
 /* hero */
@@ -256,6 +262,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     </div>
   </div>
 </header>
+<nav class="mnav" aria-label="เมนู"><a href="#features">ทำอะไรได้</a><a href="#sample">ตัวอย่าง</a><a href="#price">ราคา</a><a href="guide.html">คู่มือ</a><a href="articles/">บทความ</a><a href="#faq">คำถาม</a></nav>
 
 <main id="top">
 <section class="hero">
@@ -275,8 +282,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     </div>
 
     <div>
-      <div class="app" role="img" aria-label="ภาพตัวอย่างหน้าผลตรวจใบเสนอราคาในโปรแกรม BOQ Robot">
-        <div class="app-bar"><i></i><i></i><i></i><span>BOQ Robot — ตรวจใบเสนอราคา</span></div>
+      <div class="app" role="img" aria-label="ภาพตัวอย่างผลตรวจใบเสนอราคาจาก BOQ Robot">
+        <div class="app-bar"><i></i><i></i><i></i><span>ผลตรวจใบเสนอราคา.xlsx</span></div>
         <div class="app-sum">
           <div class="r"><b>2</b><small>ปริมาณเกิน BOQ</small></div>
           <div class="r"><b>1</b><small>คูณผิด</small></div>
@@ -294,16 +301,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
           </tbody>
         </table>
         </div>
-        <div class="app-foot"><span>ยอดที่ควรเอาคืน</span><b>18,220 บาท</b></div>
+        <div class="app-foot"><span>ควรเอาคืนจากปริมาณเกิน</span><b>14,220 บาท</b></div>
       </div>
-      <p class="mock-label">ภาพตัวอย่าง ตัวเลขสมมติ</p>
+      <p class="mock-label">ภาพตัวอย่าง ตัวเลขสมมติ · ผลตรวจจริงเป็นไฟล์ Excel</p>
     </div>
   </div>
   <div class="wrap stats">
-    <div class="stat"><div class="n">3 เดือน</div><div class="t">ทดลองใช้ฟรี ครบทุกฟังก์ชัน</div></div>
+    <div class="stat"><div class="n">3 เดือน</div><div class="t">ทดลองใช้ฟรี ไม่ต้องผูกบัตร</div></div>
     <div class="stat"><div class="n">Excel · PDF</div><div class="t">อ่านใบเสนอราคาได้ทั้งสองแบบ</div></div>
-    <div class="stat"><div class="n">หลายเจ้า</div><div class="t">เทียบราคาผู้รับเหมาในตารางเดียว</div></div>
-    <div class="stat"><div class="n">ในเครื่องคุณ</div><div class="t">ไฟล์ไม่ถูกส่งออกไปไหน</div></div>
+    <div class="stat"><div class="n">หลายไฟล์</div><div class="t">ตรวจ BOQ กับใบงานเพิ่มพร้อมกัน</div></div>
+    <div class="stat"><div class="n">ในเครื่องคุณ</div><div class="t">ตรวจใบเสนอราคาโดยไม่อัปโหลดไฟล์</div></div>
   </div>
 </section>
 
@@ -340,8 +347,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       </div>
       <div class="feat reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg></div>
-        <div><h3>เทียบราคาหลายเจ้า</h3><p>ใส่ใบเสนอราคาหลายผู้รับเหมาพร้อมกัน</p>
-          <ul><li>จับคู่รายการเดียวกันให้อยู่แถวเดียว</li><li>เห็นทันทีว่าเจ้าไหนแพงหรือถูกตรงไหน</li><li>เห็นรายการที่บางเจ้าตกหล่น</li></ul></div>
+        <div><h3>ตรวจหลายไฟล์พร้อมกัน</h3><p>ใส่ BOQ กับใบงานเพิ่มเข้าไปตรวจรวมกันได้</p>
+          <ul><li>หารายการเดียวกันที่อาจคิดซ้ำข้ามไฟล์</li><li>รายการเดียวกันแต่ราคาต่อหน่วยไม่เท่ากัน</li><li>รายการเหมาที่คิดเป็นเปอร์เซ็นต์ของงานอื่น</li></ul></div>
       </div>
       <div class="feat reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21 21 3"/><path d="M7 21v-3m4 3v-2m4 2v-3m4 3v-2"/><path d="M3 21h18"/></svg></div>
@@ -357,7 +364,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="sec-head reveal">
       <div class="eyebrow">ตัวอย่างผลตรวจ</div>
       <h2>รู้ทันทีว่าต้องคุยกับผู้รับเหมาเรื่องไหน <span class="nw">เป็นเงินเท่าไร</span></h2>
-      <p>ตัวอย่างงานจากใบเสนอราคาสมมติ 5 รายการ โปรแกรมแสดงจุดที่ผิดและยอดที่ควรเอาคืนแบบนี้</p>
+      <p>ตัวอย่างงานจากใบเสนอราคาสมมติ 5 รายการ ไฟล์ผลตรวจจะบอกจุดที่ควรถามและยอดที่ควรเอาคืนแบบนี้</p>
     </div>
     <div class="app reveal" style="box-shadow:var(--sh);border:1px solid var(--line)">
       <div class="app-scroll">
@@ -365,16 +372,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <thead><tr><th>รายการ</th><th style="text-align:right">BOQ</th><th style="text-align:right">เสนอ</th><th>หน่วย</th><th style="text-align:right">ราคา/หน่วย</th><th style="text-align:right">ยอดในใบเสนอ</th><th>ผลตรวจ</th><th style="text-align:right">ควรเอาคืน</th></tr></thead>
         <tbody>
           <tr class="bad"><td>ปูกระเบื้องพื้น 60×60</td><td class="n">120</td><td class="n">138</td><td>ตร.ม.</td><td class="n">650</td><td class="n">89,700</td><td><span class="tag r">เกิน BOQ 18 ตร.ม.</span></td><td class="n">11,700</td></tr>
-          <tr class="bad"><td>ทาสีภายใน</td><td class="n">450</td><td class="n">450</td><td>ตร.ม.</td><td class="n">85</td><td class="n">42,250</td><td><span class="tag r">คูณผิด (ที่ถูก 38,250)</span></td><td class="n">4,000</td></tr>
+          <tr class="bad"><td>ทาสีภายใน</td><td class="n">450</td><td class="n">450</td><td>ตร.ม.</td><td class="n">85</td><td class="n">42,250</td><td><span class="tag r">คูณผิด (ที่ถูก 38,250)</span></td><td class="n">ให้แก้ยอด</td></tr>
           <tr class="bad"><td>บัวพื้น PVC</td><td class="n">96</td><td class="n">110</td><td>ม.</td><td class="n">180</td><td class="n">19,800</td><td><span class="tag r">เกิน BOQ 14 ม.</span></td><td class="n">2,520</td></tr>
           <tr><td>ฝ้ายิปซัมฉาบเรียบ</td><td class="n">85</td><td class="n">85</td><td>ตร.ม.</td><td class="n">420</td><td class="n">35,700</td><td><span class="tag g">ถูกต้อง</span></td><td class="n">–</td></tr>
           <tr><td>ท่อ PVC 4"</td><td class="n">24</td><td class="n">24</td><td>ม.</td><td class="n">–</td><td class="n">–</td><td><span class="tag a">ไม่ใส่ราคา ถามผู้รับเหมา</span></td><td class="n">–</td></tr>
         </tbody>
       </table>
       </div>
-      <div class="app-foot"><span>รวมยอดที่ควรเอาคืน</span><b>18,220 บาท</b></div>
+      <div class="app-foot"><span>รวมยอดที่ควรเอาคืนจากปริมาณเกิน</span><b>14,220 บาท</b></div>
     </div>
-    <p class="reveal" style="margin-top:14px;color:var(--mut);font-size:14px">ทุกจุดที่โปรแกรมชี้เป็น "ข้อสงสัย" ควรยืนยันกับผู้รับเหมาก่อนหักเงินจริง</p>
+    <p class="reveal" style="margin-top:14px;color:var(--mut);font-size:14px">ยอดเอาคืนนับเฉพาะปริมาณที่เกิน BOQ ส่วนแถวที่คูณผิด (ต่างกัน 4,000 บาท) และแถวที่ไม่ใส่ราคา โปรแกรมทำเป็นคำถามให้ผู้รับเหมาแก้ ทุกจุดเป็น "ข้อสงสัย" ควรยืนยันกับผู้รับเหมาก่อนหักเงินจริง</p>
   </div>
 </section>
 
@@ -403,7 +410,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <div class="reveal"><b>เจ้าของบ้าน</b><span>เช็กใบเสนอราคาก่อนจ้าง ไม่ต้องรู้เรื่องช่างมาก</span></div>
       <div class="reveal"><b>ผู้จัดการโครงการ</b><span>ตรวจบิลงวดงานและงานเพิ่มได้เร็วขึ้น</span></div>
       <div class="reveal"><b>ผู้รับเหมาหลัก</b><span>ตรวจราคาผู้รับเหมาช่วงก่อนรวมเสนอลูกค้า</span></div>
-      <div class="reveal"><b>QS · ผู้ประมาณราคา</b><span>ถอดปริมาณจากแบบและเทียบราคาหลายเจ้า</span></div>
+      <div class="reveal"><b>QS · ผู้ประมาณราคา</b><span>ถอดปริมาณจากแบบ และตรวจ BOQ ก่อนส่งงาน</span></div>
     </div>
   </div>
 </section>
@@ -413,7 +420,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="sec-head reveal">
       <div class="eyebrow">ราคา</div>
       <h2>ลองใช้จริงก่อน 3 เดือน ค่อยตัดสินใจ</h2>
-      <p>ไม่มีค่าสมัคร ไม่ต้องผูกบัตร ใช้ได้ทุกฟังก์ชันตลอดช่วงทดลอง</p>
+      <p>ไม่มีค่าสมัคร ไม่ต้องผูกบัตร ครบ 3 เดือนถ้าไม่ต่อก็ไม่มีค่าใช้จ่าย</p>
     </div>
     <div class="prices">
       <div class="plan hot reveal">
@@ -424,7 +431,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <ul>
           <li>ตรวจใบเสนอราคา Excel และ PDF</li>
           <li>เทียบกับ BOQ และหายอดที่ควรเอาคืน</li>
-          <li>เทียบราคาหลายผู้รับเหมา</li>
+          <li>ตรวจหลายไฟล์พร้อมกัน หารายการที่อาจซ้ำ</li>
           <li>ถอดปริมาณจากแบบ PDF ส่งออก Excel</li>
         </ul>
         <a class="btn btn-gold" href="#install">โหลดฟรีตอนนี้</a>
@@ -450,7 +457,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="dl-card reveal">
       <div class="eyebrow">ดาวน์โหลด</div>
       <h2 style="font-size:26px;margin-top:6px">BOQ Robot สำหรับ Windows</h2>
-      <div class="meta"><span>Windows 10 / 11</span><span>ขนาดประมาณ 34 MB</span><span>ทดลองฟรี 3 เดือน</span></div>
+      <div class="meta"><span>Windows 10 / 11</span><span>รุ่น 1.9.2 · ธ.ค. 2569</span><span>ขนาดประมาณ 34 MB</span><span>ทดลองฟรี 3 เดือน</span></div>
       <a class="btn btn-gold" href="BOQRobot-setup.zip" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
         ดาวน์โหลด BOQ Robot
@@ -492,9 +499,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="faq">
       <details><summary>ทดลองฟรี 3 เดือน ต้องใส่บัตรเครดิตไหม</summary><p>ไม่ต้อง โหลดแล้วใช้ได้เลย ไม่ต้องสมัครสมาชิก ครบ 3 เดือนโปรแกรมจะแจ้งให้ขอรหัสเปิดใช้ ถ้าไม่ต่อก็ไม่มีค่าใช้จ่าย</p></details>
       <details><summary>ใช้กับ Mac หรือมือถือได้ไหม</summary><p>ตัวโปรแกรมใช้ได้กับ Windows 10 และ 11 เท่านั้น ถ้าไม่มีคอม Windows ส่งไฟล์มาให้เราตรวจทางไลน์ได้</p></details>
-      <details><summary>ใบเสนอราคาแบบไหนที่โปรแกรมอ่านได้</summary><p>อ่านได้ทั้งไฟล์ Excel และ PDF ที่เป็นตัวอักษร (ไม่ใช่รูปสแกน) ถ้ามี BOQ ที่ใช้ขอราคา ใส่คู่กันจะเทียบปริมาณให้ด้วย</p></details>
+      <details><summary>ใบเสนอราคาแบบไหนที่โปรแกรมอ่านได้</summary><p>ปุ่มตรวจ BOQ ผู้รับเหมาอ่านไฟล์ Excel ส่วนปุ่มเทียบใบเสนออ่านได้ทั้ง Excel และ PDF ที่เป็นตัวอักษร (ไม่ใช่รูปสแกน) ถ้ามี BOQ ที่ใช้ขอราคา ใส่คู่กันจะเทียบปริมาณให้ด้วย</p></details>
       <details><summary>ผลตรวจถูกต้อง 100% ไหม</summary><p>โปรแกรมชี้ "ข้อสงสัย" ให้ดูก่อน ทุกจุดควรยืนยันกับผู้รับเหมาหรือหน้างานจริงก่อนหักเงิน</p></details>
-      <details><summary>ไฟล์ของฉันปลอดภัยไหม</summary><p>การตรวจใบเสนอราคาทำในเครื่องของคุณ ไฟล์ไม่ถูกอัปโหลดไปที่ไหน</p></details>
+      <details><summary>ไฟล์ของฉันปลอดภัยไหม</summary><p>การตรวจใบเสนอราคาทำในเครื่องของคุณ ไฟล์ไม่ถูกอัปโหลดไปที่ไหน อ่านเพิ่มที่<a href="privacy.html">หน้าความเป็นส่วนตัว</a></p></details>
       <details><summary>Windows ขึ้นเตือนตอนติดตั้ง ทำอย่างไร</summary><p>กด More info แล้วกด Run anyway คำเตือนนี้ขึ้นกับโปรแกรมใหม่ที่ยังไม่ค่อยมีคนโหลด</p></details>
       <details><summary>ครบ 3 เดือนแล้ว ใช้ต่ออย่างไร</summary><p>กดปุ่ม 🔑 สิทธิ์ใช้งาน ในโปรแกรม คัดลอกรหัสเครื่องส่งมาที่ไลน์ 099-998-9222 เราจะส่งรหัสเปิดใช้กลับไปให้วางในช่องเดิม</p></details>
     </div>
@@ -506,7 +513,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="final reveal">
       <div>
         <h2>ก่อนจ่ายงวดถัดไป ลองตรวจดูสักใบ</h2>
-        <p>โหลดฟรี ใช้ได้ทุกฟังก์ชัน 3 เดือน หรือส่งไฟล์มาให้เราตรวจทางไลน์</p>
+        <p>โหลดฟรี ใช้ได้ 3 เดือน หรือส่งไฟล์มาให้เราตรวจทางไลน์</p>
       </div>
       <div class="acts">
         <a class="btn btn-gold" href="#install">โหลดฟรี ทดลอง 3 เดือน</a>
@@ -520,7 +527,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr">2026</span> BOQ Robot · boqrobot.com</span>
+    <span>© <span id="yr">2026</span> BOQ Robot · boqrobot.com · <a href="privacy.html">ความเป็นส่วนตัวและข้อตกลง</a></span>
     <span>ติดต่อ ไลน์ / โทร 099-998-9222 · <a href="mailto:kerdkanya.kky@gmail.com">kerdkanya.kky@gmail.com</a></span>
   </div>
 </footer>

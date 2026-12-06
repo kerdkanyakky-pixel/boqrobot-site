@@ -28,6 +28,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/page.css">
+{ld}
 </head>
 <body>
 <header>
@@ -47,6 +48,7 @@ PAGE = """<!doctype html>
     <div class="crumb"><a href="/">หน้าแรก</a> › {crumb}</div>
     <h1>{title}</h1>
     <p class="lead">{lead}</p>
+    {date}
   </div>
 </div>
 <main class="wrap narrow body">
@@ -200,7 +202,7 @@ GUIDE = dict(
 <p>ใช้ได้ทันที ไม่ต้องมีแบบ และไม่ต้องสร้างโปรเจค</p>
 <ol>
 <li>กดปุ่ม <kbd>🔍 ตรวจ BOQ ผู้รับเหมา</kbd></li>
-<li>เลือกไฟล์ใบเสนอราคา เลือกหลายไฟล์พร้อมกันได้ เช่น BOQ กับใบงานเพิ่ม เพื่อหารายการที่อาจซ้ำกัน</li>
+<li>เลือกไฟล์ใบเสนอราคาที่เป็น Excel เลือกหลายไฟล์พร้อมกันได้ เช่น BOQ กับใบงานเพิ่ม เพื่อหารายการที่อาจซ้ำกัน</li>
 <li>โปรแกรมสร้างไฟล์ผลตรวจเป็น Excel มีชีทสรุป และชีทตรวจรายแถวที่ทำสีบอกระดับข้อสงสัย</li>
 <li>ใส่ปริมาณที่วัดเองและเลือกผลตรวจในแต่ละแถว ยอดเงินจะคำนวณให้เอง</li>
 </ol>
@@ -256,7 +258,53 @@ def cards(skip=None):
                    for a in ARTICLES if a["slug"] != skip)
 
 
+DATE = "2026-12-06"
+DATE_TH = "อัปเดต 6 ธ.ค. 2569"
+
+
+def article_ld(title, desc, path):
+    import json
+    return '<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
+        "inLanguage": "th", "datePublished": DATE, "dateModified": DATE, "image": f"{SITE}/og.png",
+        "mainEntityOfPage": f"{SITE}/{path}", "publisher": {"@type": "Organization", "name": "BOQ Robot"},
+        "author": {"@type": "Organization", "name": "BOQ Robot"}}, ensure_ascii=False) + "</script>"
+
+
+PRIVACY = """
+<h2>โปรแกรม BOQ Robot</h2>
+<ul>
+<li>โปรแกรมทำงานในเครื่องของคุณ การตรวจใบเสนอราคา การเทียบกับ BOQ และการถอดแบบ ไม่อัปโหลดไฟล์ไปที่ใด</li>
+<li>ข้อยกเว้นเดียวคือตัวช่วย AI ซึ่งปิดอยู่เป็นค่าเริ่มต้น ถ้าคุณเปิดใช้ด้วยกุญแจ AI ของคุณเอง ภาพหน้าแบบจะถูกส่งไปประมวลผลที่ผู้ให้บริการ AI</li>
+<li>โปรแกรมเก็บวันที่เริ่มทดลองใช้และรหัสเปิดใช้ไว้ในเครื่องของคุณเท่านั้น</li>
+<li>รหัสเครื่องเป็นรหัสสั้น ๆ ที่สร้างจากเครื่อง ใช้สำหรับออกรหัสเปิดใช้ เราได้รับรหัสนี้เมื่อคุณส่งมาเองทางไลน์</li>
+</ul>
+
+<h2>เว็บไซต์ boqrobot.com</h2>
+<ul>
+<li>เว็บไซต์นี้ไม่มีแบบฟอร์มสมัครสมาชิก และไม่เก็บข้อมูลส่วนตัวของผู้เข้าชม</li>
+<li>ตัวอักษรบนเว็บโหลดจากบริการ Google Fonts</li>
+</ul>
+
+<h2>บริการส่งไฟล์ให้ตรวจ</h2>
+<ul>
+<li>ไฟล์ที่ส่งมาทางไลน์ใช้เพื่อตรวจและส่งผลกลับให้คุณเท่านั้น ไม่นำไปเผยแพร่หรือส่งต่อให้ผู้อื่น</li>
+</ul>
+
+<h2>ข้อตกลงการใช้งาน</h2>
+<ul>
+<li>ผลตรวจของโปรแกรมเป็น "ข้อสงสัย" ที่ช่วยให้ตรวจทานได้เร็วขึ้น ผู้ใช้ควรยืนยันกับแบบ หน้างาน และผู้รับเหมาก่อนตัดสินใจเรื่องเงินทุกครั้ง</li>
+<li>ทดลองใช้ฟรี 3 เดือน หลังจากนั้นใช้ต่อได้ด้วยรหัสเปิดใช้ ซึ่งผูกกับเครื่องที่ขอรหัส</li>
+</ul>
+
+<h2>ติดต่อ</h2>
+<p>สอบถามเรื่องข้อมูลหรือการใช้งานได้ที่ไลน์ / โทร 099-998-9222</p>
+"""
+
+
 def write(path, **kw):
+    kw.setdefault("ld", "")
+    kw.setdefault("date", "")
     out = ROOT / path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(PAGE.format(site=SITE, logo=LOGO, path=path.replace("index.html", ""), **kw), encoding="utf-8")
@@ -265,7 +313,8 @@ def write(path, **kw):
 def main():
     for a in ARTICLES:
         write(f"articles/{a['slug']}.html", title=a["title"], desc=a["desc"], lead=a["lead"], body=a["body"],
-              crumb='<a href="/articles/">บทความ</a>',
+              crumb='<a href="/articles/">บทความ</a>', date=f'<p class="date">{DATE_TH}</p>',
+              ld=article_ld(a["title"], a["desc"], f"articles/{a['slug']}.html"),
               more=f'<h2 class="more-h">อ่านต่อ</h2><div class="more">{cards(a["slug"])}</div>')
     write("articles/index.html", title="บทความ: อ่าน BOQ และใบเสนอราคาให้เป็น",
           desc="รวมบทความความรู้เรื่อง BOQ ใบเสนอราคา และการเทียบราคาผู้รับเหมา สำหรับเจ้าของบ้านและผู้ดูแลโครงการ",
@@ -273,10 +322,13 @@ def main():
           body=f'<div class="more">{cards()}</div>', crumb="บทความ", more="")
     write("guide.html", title=GUIDE["title"], desc=GUIDE["desc"], lead=GUIDE["lead"], body=GUIDE["body"],
           crumb="คู่มือ", more=f'<h2 class="more-h">บทความแนะนำ</h2><div class="more">{cards()}</div>')
-    urls = ["", "guide.html", "articles/"] + [f"articles/{a['slug']}.html" for a in ARTICLES]
+    write("privacy.html", title="ความเป็นส่วนตัวและข้อตกลงการใช้งาน",
+          desc="BOQ Robot ทำงานในเครื่องของคุณ ไม่อัปโหลดไฟล์ใบเสนอราคา อ่านรายละเอียดเรื่องข้อมูลและข้อตกลงการใช้งาน",
+          lead="สรุปสั้น ๆ ว่าโปรแกรมและเว็บไซต์นี้ทำอะไรกับข้อมูลของคุณบ้าง", body=PRIVACY, crumb="ความเป็นส่วนตัว", more="")
+    urls = ["", "guide.html", "privacy.html", "articles/"] + [f"articles/{a['slug']}.html" for a in ARTICLES]
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+        + "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{DATE}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 
 

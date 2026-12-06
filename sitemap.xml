@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://boqrobot.com/</loc></url>
-  <url><loc>https://boqrobot.com/guide.html</loc></url>
-  <url><loc>https://boqrobot.com/articles/</loc></url>
-  <url><loc>https://boqrobot.com/articles/boq-kue-arai.html</loc></url>
-  <url><loc>https://boqrobot.com/articles/an-bai-sanoe-raka.html</loc></url>
-  <url><loc>https://boqrobot.com/articles/thiap-raka-phurapmao.html</loc></url>
+  <url><loc>https://boqrobot.com/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://boqrobot.com/guide.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://boqrobot.com/privacy.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://boqrobot.com/articles/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://boqrobot.com/articles/boq-kue-arai.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://boqrobot.com/articles/an-bai-sanoe-raka.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://boqrobot.com/articles/thiap-raka-phurapmao.html</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
