@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือเริ่มใช้ BOQ Robot | BOQ Robot</title>
+<meta name="description" content="คู่มือเริ่มใช้ BOQ Robot ตั้งแต่ติดตั้ง ตรวจใบเสนอราคาผู้รับเหมา เทียบใบเสนอราคา จนถึงถอดปริมาณจากแบบ PDF">
+<link rel="canonical" href="https://boqrobot.com/guide.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://boqrobot.com/guide.html">
+<meta property="og:title" content="คู่มือเริ่มใช้ BOQ Robot">
+<meta property="og:description" content="คู่มือเริ่มใช้ BOQ Robot ตั้งแต่ติดตั้ง ตรวจใบเสนอราคาผู้รับเหมา เทียบใบเสนอราคา จนถึงถอดปริมาณจากแบบ PDF">
+<meta property="og:image" content="https://boqrobot.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="BOQ Robot หน้าแรก"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#F2B233"/><rect x="8" y="10" width="16" height="13" rx="3" fill="#0D1B2A"/><circle cx="13" cy="16.5" r="1.8" fill="#F2B233"/><circle cx="19" cy="16.5" r="1.8" fill="#F2B233"/><path d="M16 10V6.5" stroke="#0D1B2A" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="5.5" r="1.6" fill="#0D1B2A"/><path d="M12.5 20.5h7" stroke="#F2B233" stroke-width="1.4" stroke-linecap="round"/></svg><span>BOQ <b>Robot</b></span></a>
+    <nav class="menu">
+      <a href="/#features">ทำอะไรได้</a>
+      <a href="/guide.html">คู่มือ</a>
+      <a href="/articles/">บทความ</a>
+      <a href="/#faq">คำถามที่พบบ่อย</a>
+    </nav>
+    <a class="btn btn-gold" href="/#install">โหลดฟรี</a>
+  </div>
+</header>
+<div class="top">
+  <div class="wrap narrow">
+    <div class="crumb"><a href="/">หน้าแรก</a> › คู่มือ</div>
+    <h1>คู่มือเริ่มใช้ BOQ Robot</h1>
+    <p class="lead">ติดตั้งเสร็จใน 1 นาที แล้วเริ่มตรวจใบเสนอราคาใบแรกได้เลย</p>
+  </div>
+</div>
+<main class="wrap narrow body">
+
+<h2>1. ติดตั้ง</h2>
+<ol>
+<li>ดาวน์โหลดไฟล์จาก<a href="/#install">หน้าแรก</a> แล้วคลิกขวา เลือก <kbd>Extract All</kbd></li>
+<li>ดับเบิลคลิก <kbd>Install_BOQRobot.bat</kbd> ถ้า Windows ขึ้นกล่องสีฟ้า กด <kbd>More info</kbd> แล้วกด <kbd>Run anyway</kbd></li>
+<li>รอประมาณ 1 นาที ไอคอน BOQ Robot จะขึ้นบนหน้าจอ</li>
+</ol>
+
+<h2>2. ตรวจใบเสนอราคาหรือ BOQ ของผู้รับเหมา</h2>
+<p>ใช้ได้ทันที ไม่ต้องมีแบบ และไม่ต้องสร้างโปรเจค</p>
+<ol>
+<li>กดปุ่ม <kbd>🔍 ตรวจ BOQ ผู้รับเหมา</kbd></li>
+<li>เลือกไฟล์ใบเสนอราคา เลือกหลายไฟล์พร้อมกันได้ เช่น BOQ กับใบงานเพิ่ม เพื่อหารายการที่อาจซ้ำกัน</li>
+<li>โปรแกรมสร้างไฟล์ผลตรวจเป็น Excel มีชีทสรุป และชีทตรวจรายแถวที่ทำสีบอกระดับข้อสงสัย</li>
+<li>ใส่ปริมาณที่วัดเองและเลือกผลตรวจในแต่ละแถว ยอดเงินจะคำนวณให้เอง</li>
+</ol>
+<p class="note">ทุกจุดที่โปรแกรมชี้เป็นข้อสงสัย ควรยืนยันกับแบบและผู้รับเหมาก่อนปรับยอดเงิน</p>
+
+<h2>3. เทียบใบเสนอราคากับ BOQ</h2>
+<ol>
+<li>กดปุ่ม <kbd>📑 เทียบใบเสนอ</kbd></li>
+<li>เลือกไฟล์ใบเสนอราคาที่ได้รับ เป็น Excel หรือ PDF เลือกหลายไฟล์ได้</li>
+<li>ถ้า BOQ ที่ใช้ขอราคาอยู่อีกไฟล์ เลือก "มี" แล้วเลือกไฟล์ BOQ นั้น</li>
+<li>เปิดไฟล์ผลลัพธ์ จะเห็นรายการที่ปริมาณมากกว่า BOQ พร้อมยอดเงินส่วนต่าง</li>
+</ol>
+
+<h2>4. ถอดปริมาณจากแบบ</h2>
+<img src="/img/takeoff.png" alt="หน้าจอถอดแบบของ BOQ Robot แสดงแปลนและรายการที่วัดแล้ว" loading="lazy">
+<ol>
+<li>กด <kbd>โปรเจคใหม่</kbd> ตั้งชื่อ แล้วเลือกโฟลเดอร์เก็บงาน</li>
+<li>กด <kbd>+ นำเข้าแบบ</kbd> เลือกไฟล์ PDF, JPG หรือ PNG</li>
+<li><b>ตั้งสเกลทุกหน้าก่อนวัด</b> กดตั้งสเกล คลิก 2 จุดบนเส้นบอกระยะ แล้วกรอกระยะจริง</li>
+<li>เลือกรายการทางขวา แล้ววัดบนแบบ ใช้ความยาว พื้นที่ สี่เหลี่ยม หรือนับจำนวน</li>
+<li>ติ๊ก "หักออก (−)" เมื่อต้องหักช่องประตูหน้าต่างหรือพื้นที่ที่ไม่ทำ</li>
+</ol>
+<p>อยากลองก่อน เลือก "โปรเจคล่าสุด / ตัวอย่าง" ที่แถบบน โปรแกรมจะเปิดโปรเจคตัวอย่างให้ลองวัด</p>
+
+<h2>5. ใส่ราคาและส่งออก</h2>
+<img src="/img/boq.png" alt="แท็บ BOQ ของ BOQ Robot แสดงรายการ ปริมาณ และที่มาของปริมาณ" loading="lazy">
+<ol>
+<li>เปิดแท็บ <kbd>BOQ</kbd> ใส่ราคา และติ๊ก "ตรวจแล้ว" ในรายการที่ตรวจทานแล้ว</li>
+<li>เปิดแท็บ <kbd>ตรวจสอบ (QA)</kbd> ดูคำเตือน เช่น หน้าที่ยังไม่ตั้งสเกล หรือรายการที่ยังไม่ใส่ราคา</li>
+<li>กด <kbd>ส่งออก Excel</kbd> จะได้ BOQ ที่ยอดเป็นสูตร แก้ราคาต่อใน Excel ได้</li>
+</ol>
+
+<h2>ปุ่มลัดตอนวัด</h2>
+<table>
+<thead><tr><th>ปุ่ม</th><th>ใช้ทำอะไร</th></tr></thead>
+<tbody>
+<tr><td>L / A / R / C</td><td>วัดความยาว / พื้นที่ / สี่เหลี่ยม / นับจำนวน</td></tr>
+<tr><td>S</td><td>ตั้งสเกล</td></tr>
+<tr><td>Space</td><td>เลื่อนแบบ</td></tr>
+<tr><td>Enter หรือดับเบิลคลิก</td><td>จบการวัด</td></tr>
+<tr><td>Backspace / Esc</td><td>ถอยหนึ่งจุด / ยกเลิก</td></tr>
+<tr><td>Shift</td><td>ล็อกแนวตรง</td></tr>
+</tbody>
+</table>
+
+<h2>ใช้ต่อหลังครบ 3 เดือน</h2>
+<p>กดปุ่ม <kbd>🔑 สิทธิ์ใช้งาน</kbd> คัดลอกรหัสเครื่อง ส่งมาที่ไลน์ 099-998-9222 แล้วนำรหัสเปิดใช้ที่ได้รับมาวางในช่องเดิม</p>
+
+<div class="cta">
+  <div><b>อยากตรวจใบเสนอราคาให้เร็วขึ้น</b><span>BOQ Robot ตรวจเลขทุกแถวและเทียบกับ BOQ ให้อัตโนมัติ ทดลองใช้ฟรี 3 เดือน</span></div>
+  <a class="btn btn-gold" href="/#install">โหลดฟรี</a>
+</div>
+<h2 class="more-h">บทความแนะนำ</h2><div class="more"><a href="/articles/boq-kue-arai.html"><b>BOQ คืออะไร อ่านอย่างไรให้เข้าใจใน 10 นาที</b><span>ทำความรู้จักบัญชีแสดงปริมาณงาน และวิธีอ่านแต่ละคอลัมน์</span></a><a href="/articles/an-bai-sanoe-raka.html"><b>7 จุดที่ควรดูในใบเสนอราคาผู้รับเหมา ก่อนเซ็นตกลง</b><span>เช็กลิสต์ 7 ข้อ ที่ช่วยให้เข้าใจตรงกันกับผู้รับเหมาตั้งแต่ต้น</span></a><a href="/articles/thiap-raka-phurapmao.html"><b>เทียบราคาผู้รับเหมาหลายเจ้าอย่างไร ให้ยุติธรรมกับทุกฝ่าย</b><span>ขั้นตอนเทียบราคาแบบรายการต่อรายการ โดยใช้ BOQ กลางชุดเดียว</span></a></div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 BOQ Robot · boqrobot.com</span>
+  <span>ติดต่อ ไลน์ / โทร 099-998-9222</span>
+</div></footer>
+</body>
+</html>

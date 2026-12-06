@@ -11,6 +11,7 @@
 <meta property="og:description" content="ชี้จุดคูณผิด ปริมาณเกิน BOQ พร้อมยอดที่ควรเอาคืน ทดลองใช้ฟรี 3 เดือน">
 <meta property="og:image" content="https://boqrobot.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://boqrobot.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,6 +123,14 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border
 .pain .q{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.45;margin-bottom:8px}
 .pain p{color:var(--mut);font-size:15px}
 @media (max-width:860px){.pains{grid-template-columns:1fr}}
+
+.pain.art{display:block;text-decoration:none;transition:border-color .15s,transform .15s}
+.pain.art:hover{border-color:var(--gold2);transform:translateY(-2px)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
+.shots figcaption{margin-top:10px;color:var(--mut);font-size:14.5px}
+@media (max-width:860px){.shots{grid-template-columns:1fr}}
 
 /* features */
 .feat-wrap{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -237,7 +246,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <a href="#features">ทำอะไรได้</a>
       <a href="#sample">ตัวอย่างผลตรวจ</a>
       <a href="#price">ราคา</a>
-      <a href="#install">วิธีติดตั้ง</a>
+      <a href="guide.html">คู่มือ</a>
+      <a href="articles/">บทความ</a>
       <a href="#faq">คำถามที่พบบ่อย</a>
     </nav>
     <div class="nav-cta">
@@ -368,6 +378,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
 </section>
 
+<section class="sec" style="padding-top:0" id="screens">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">หน้าจอโปรแกรมจริง</div>
+      <h2>วัดปริมาณบนแบบ แล้วได้ BOQ ออกมาเป็นตาราง</h2>
+      <p>ภาพจากโปรเจคตัวอย่างที่มากับโปรแกรม เปิดลองเล่นได้ทันทีหลังติดตั้ง</p>
+    </div>
+    <div class="shots">
+      <figure class="reveal"><img src="img/takeoff.png" alt="หน้าจอถอดแบบของ BOQ Robot แสดงแปลนและรายการที่วัดแล้ว" loading="lazy" width="1440" height="860"><figcaption>ถอดแบบ: วัดความยาว พื้นที่ และนับจุดบนแบบ PDF</figcaption></figure>
+      <figure class="reveal"><img src="img/boq.png" alt="แท็บ BOQ ของ BOQ Robot แสดงรายการและปริมาณ" loading="lazy" width="1440" height="860"><figcaption>BOQ: ปริมาณรวมทุกรายการ พร้อมที่มาว่าวัดจากแบบหน้าไหน</figcaption></figure>
+    </div>
+    <p class="reveal" style="margin-top:18px"><a class="btn btn-outline" href="guide.html">อ่านคู่มือเริ่มใช้</a></p>
+  </div>
+</section>
+
 <section class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -440,6 +465,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <li><b>ดับเบิลคลิก Install_BOQRobot.bat</b><span>ถ้า Windows ขึ้นกล่องสีฟ้า ให้กด <kbd>More info</kbd> แล้วกด <kbd>Run anyway</kbd></span></li>
         <li><b>เปิดใช้งาน</b><span>รอประมาณ 1 นาที ไอคอน BOQ Robot จะขึ้นบนหน้าจอ</span></li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="articles" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">บทความ</div>
+      <h2>อ่าน BOQ และใบเสนอราคาให้เป็น</h2>
+    </div>
+    <div class="pains">
+      <a class="pain art reveal" href="articles/boq-kue-arai.html"><div class="q">BOQ คืออะไร อ่านอย่างไรให้เข้าใจใน 10 นาที</div><p>ทำความรู้จักบัญชีแสดงปริมาณงาน และวิธีอ่านแต่ละคอลัมน์</p></a>
+      <a class="pain art reveal" href="articles/an-bai-sanoe-raka.html"><div class="q">7 จุดที่ควรดูในใบเสนอราคา ก่อนเซ็นตกลง</div><p>เช็กลิสต์ที่ช่วยให้เข้าใจตรงกันกับผู้รับเหมาตั้งแต่ต้น</p></a>
+      <a class="pain art reveal" href="articles/thiap-raka-phurapmao.html"><div class="q">เทียบราคาผู้รับเหมาหลายเจ้า ให้ยุติธรรมกับทุกฝ่าย</div><p>ขั้นตอนเทียบราคาแบบรายการต่อรายการ ด้วย BOQ กลางชุดเดียว</p></a>
     </div>
   </div>
 </section>
