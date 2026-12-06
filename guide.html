@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>คู่มือเริ่มใช้ BOQ Robot | BOQ Robot</title>
-<meta name="description" content="คู่มือเริ่มใช้ BOQ Robot ตั้งแต่ติดตั้ง ตรวจใบเสนอราคาผู้รับเหมา เทียบใบเสนอราคา จนถึงถอดปริมาณจากแบบ PDF">
+<meta name="description" content="คู่มือเริ่มใช้ BOQ Robot ตั้งแต่ติดตั้ง ตรวจใบเสนอราคา เทียบราคาผู้รับเหมาหลายราย จนถึงถอดปริมาณจากแบบ PDF">
 <link rel="canonical" href="https://boqrobot.com/guide.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://boqrobot.com/guide.html">
 <meta property="og:title" content="คู่มือเริ่มใช้ BOQ Robot">
-<meta property="og:description" content="คู่มือเริ่มใช้ BOQ Robot ตั้งแต่ติดตั้ง ตรวจใบเสนอราคาผู้รับเหมา เทียบใบเสนอราคา จนถึงถอดปริมาณจากแบบ PDF">
+<meta property="og:description" content="คู่มือเริ่มใช้ BOQ Robot ตั้งแต่ติดตั้ง ตรวจใบเสนอราคา เทียบราคาผู้รับเหมาหลายราย จนถึงถอดปริมาณจากแบบ PDF">
 <meta property="og:image" content="https://boqrobot.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -67,7 +67,17 @@
 <li>เปิดไฟล์ผลลัพธ์ จะเห็นรายการที่ปริมาณมากกว่า BOQ พร้อมยอดเงินส่วนต่าง</li>
 </ol>
 
-<h2>4. ถอดปริมาณจากแบบ</h2>
+<h2>4. เทียบราคาผู้รับเหมาหลายราย</h2>
+<img src="/img/compare.png" alt="ไฟล์ผลเทียบราคาผู้รับเหมา 3 ราย" loading="lazy">
+<ol>
+<li>ตั้งชื่อไฟล์ใบเสนอราคาเป็นชื่อผู้รับเหมาแต่ละราย ชื่อนี้จะไปอยู่ที่หัวตาราง</li>
+<li>กดปุ่ม <kbd>📊 เทียบหลายเจ้า</kbd> แล้วเลือกไฟล์ทีละราย เลือกครบแล้วกด <kbd>Cancel</kbd></li>
+<li>ถ้ามี BOQ กลางที่ส่งให้ทุกรายใส่ราคา ให้เลือกด้วย โปรแกรมจะใช้เป็นรายการอ้างอิง</li>
+<li>เปิดไฟล์ผลลัพธ์ ชีท "สรุป" ให้เทียบที่คอลัมน์ "ยอดเฉพาะรายการที่ครบทุกราย" เพราะยอดรวมที่เสนออาจขาดบางรายการ</li>
+</ol>
+<p>อยากลองก่อน ดาวน์โหลด<a href="/sample/boqrobot-sample.zip">ไฟล์ตัวอย่าง</a> ในนั้นมี BOQ กลางและใบเสนอราคาสมมติ 3 ราย</p>
+
+<h2>5. ถอดปริมาณจากแบบ</h2>
 <img src="/img/takeoff.png" alt="หน้าจอถอดแบบของ BOQ Robot แสดงแปลนและรายการที่วัดแล้ว" loading="lazy">
 <ol>
 <li>กด <kbd>โปรเจคใหม่</kbd> ตั้งชื่อ แล้วเลือกโฟลเดอร์เก็บงาน</li>
@@ -78,7 +88,7 @@
 </ol>
 <p>อยากลองก่อน เลือก "โปรเจคล่าสุด / ตัวอย่าง" ที่แถบบน โปรแกรมจะเปิดโปรเจคตัวอย่างให้ลองวัด</p>
 
-<h2>5. ใส่ราคาและส่งออก</h2>
+<h2>6. ใส่ราคาและส่งออก</h2>
 <img src="/img/boq.png" alt="แท็บ BOQ ของ BOQ Robot แสดงรายการ ปริมาณ และที่มาของปริมาณ" loading="lazy">
 <ol>
 <li>เปิดแท็บ <kbd>BOQ</kbd> ใส่ราคา และติ๊ก "ตรวจแล้ว" ในรายการที่ตรวจทานแล้ว</li>

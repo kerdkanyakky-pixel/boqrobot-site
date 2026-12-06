@@ -133,7 +133,11 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border
 .pain.art{display:block;text-decoration:none;transition:border-color .15s,transform .15s}
 .pain.art:hover{border-color:var(--gold2);transform:translateY(-2px)}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.shots figure{margin:0}
+.shots figure,figure.wide{margin:0}
+figure.wide{overflow-x:auto}
+figure.wide img{width:100%;min-width:900px;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
+figure.wide figcaption{margin-top:10px;color:var(--mut);font-size:14.5px}
+.dl-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh)}
 .shots figcaption{margin-top:10px;color:var(--mut);font-size:14.5px}
 @media (max-width:860px){.shots{grid-template-columns:1fr}}
@@ -309,7 +313,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="wrap stats">
     <div class="stat"><div class="n">3 เดือน</div><div class="t">ทดลองใช้ฟรี ไม่ต้องผูกบัตร</div></div>
     <div class="stat"><div class="n">Excel · PDF</div><div class="t">อ่านใบเสนอราคาได้ทั้งสองแบบ</div></div>
-    <div class="stat"><div class="n">หลายไฟล์</div><div class="t">ตรวจ BOQ กับใบงานเพิ่มพร้อมกัน</div></div>
+    <div class="stat"><div class="n">หลายเจ้า</div><div class="t">เทียบราคาผู้รับเหมาในตารางเดียว</div></div>
     <div class="stat"><div class="n">ในเครื่องคุณ</div><div class="t">ตรวจใบเสนอราคาโดยไม่อัปโหลดไฟล์</div></div>
   </div>
 </section>
@@ -347,8 +351,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       </div>
       <div class="feat reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M15 10v10"/></svg></div>
-        <div><h3>ตรวจหลายไฟล์พร้อมกัน</h3><p>ใส่ BOQ กับใบงานเพิ่มเข้าไปตรวจรวมกันได้</p>
-          <ul><li>หารายการเดียวกันที่อาจคิดซ้ำข้ามไฟล์</li><li>รายการเดียวกันแต่ราคาต่อหน่วยไม่เท่ากัน</li><li>รายการเหมาที่คิดเป็นเปอร์เซ็นต์ของงานอื่น</li></ul></div>
+        <div><h3>เทียบราคาหลายเจ้า</h3><p>ใส่ใบเสนอราคาของผู้รับเหมาหลายรายพร้อมกัน</p>
+          <ul><li>จับคู่รายการเดียวกันให้อยู่แถวเดียว</li><li>เห็นราคาต่อหน่วยต่ำสุดของแต่ละรายการ</li><li>เห็นรายการที่บางรายยังไม่ได้ใส่ราคา</li></ul></div>
       </div>
       <div class="feat reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21 21 3"/><path d="M7 21v-3m4 3v-2m4 2v-3m4 3v-2"/><path d="M3 21h18"/></svg></div>
@@ -385,6 +389,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
 </section>
 
+<section class="sec" style="padding-top:0" id="compare">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">เทียบราคาหลายเจ้า</div>
+      <h2>ยอดรวมต่ำสุด อาจไม่ใช่ข้อเสนอที่ครบที่สุด</h2>
+      <p>ตัวอย่างสมมติ 3 ราย ผู้รับเหมา ค เสนอยอดรวมต่ำสุด 295,940 บาท แต่ยังไม่ได้ใส่ราคา 2 รายการ เมื่อเทียบเฉพาะรายการที่ใส่ราคาครบทุกราย ผู้รับเหมา ก กับ ค ต่างกันเพียง 340 บาท</p>
+    </div>
+    <figure class="reveal wide"><img src="img/compare.png" alt="ไฟล์ผลเทียบราคาผู้รับเหมา 3 รายจาก BOQ Robot แสดงราคาต่อหน่วยต่ำสุดและรายการที่ยังไม่ได้ใส่ราคา" loading="lazy" width="2058" height="339"><figcaption>ไฟล์ผลลัพธ์จริงจากโปรแกรม ช่องเขียวคือราคาต่อหน่วยต่ำสุด ช่องเหลืองคือรายการที่ยังไม่ได้ใส่ราคา</figcaption></figure>
+    <p class="reveal dl-row"><a class="btn btn-outline" href="sample/compare-result.xlsx" download>ดาวน์โหลดไฟล์ผลตัวอย่าง (Excel)</a><a class="btn btn-outline" href="sample/boqrobot-sample.zip" download>ไฟล์ตัวอย่างไว้ลองกับโปรแกรม (zip)</a></p>
+  </div>
+</section>
+
 <section class="sec" style="padding-top:0" id="screens">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -410,7 +426,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <div class="reveal"><b>เจ้าของบ้าน</b><span>เช็กใบเสนอราคาก่อนจ้าง ไม่ต้องรู้เรื่องช่างมาก</span></div>
       <div class="reveal"><b>ผู้จัดการโครงการ</b><span>ตรวจบิลงวดงานและงานเพิ่มได้เร็วขึ้น</span></div>
       <div class="reveal"><b>ผู้รับเหมาหลัก</b><span>ตรวจราคาผู้รับเหมาช่วงก่อนรวมเสนอลูกค้า</span></div>
-      <div class="reveal"><b>QS · ผู้ประมาณราคา</b><span>ถอดปริมาณจากแบบ และตรวจ BOQ ก่อนส่งงาน</span></div>
+      <div class="reveal"><b>QS · ผู้ประมาณราคา</b><span>ถอดปริมาณจากแบบ และเทียบราคาหลายเจ้า</span></div>
     </div>
   </div>
 </section>
@@ -431,7 +447,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
         <ul>
           <li>ตรวจใบเสนอราคา Excel และ PDF</li>
           <li>เทียบกับ BOQ และหายอดที่ควรเอาคืน</li>
-          <li>ตรวจหลายไฟล์พร้อมกัน หารายการที่อาจซ้ำ</li>
+          <li>เทียบราคาผู้รับเหมาหลายรายในตารางเดียว</li>
           <li>ถอดปริมาณจากแบบ PDF ส่งออก Excel</li>
         </ul>
         <a class="btn btn-gold" href="#install">โหลดฟรีตอนนี้</a>
@@ -457,7 +473,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="dl-card reveal">
       <div class="eyebrow">ดาวน์โหลด</div>
       <h2 style="font-size:26px;margin-top:6px">BOQ Robot สำหรับ Windows</h2>
-      <div class="meta"><span>Windows 10 / 11</span><span>รุ่น 1.9.2 · ธ.ค. 2569</span><span>ขนาดประมาณ 34 MB</span><span>ทดลองฟรี 3 เดือน</span></div>
+      <div class="meta"><span>Windows 10 / 11</span><span>รุ่น 1.10 · ธ.ค. 2569</span><span>ขนาดประมาณ 34 MB</span><span>ทดลองฟรี 3 เดือน</span></div>
       <a class="btn btn-gold" href="BOQRobot-setup.zip" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
         ดาวน์โหลด BOQ Robot
